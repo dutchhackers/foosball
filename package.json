@@ -5,7 +5,7 @@
   "scripts": {},
   "private": true,
   "devDependencies": {
-    "@nx/esbuild": "23.0.1",
+    "@nx/esbuild": "24.1.1",
     "@nx/eslint": "23.0.1",
     "@nx/eslint-plugin": "23.0.1",
     "@nx/jest": "23.0.1",
