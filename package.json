@@ -24,7 +24,7 @@
     "@typescript-eslint/eslint-plugin": "^8.75.0",
     "@typescript-eslint/parser": "^8.59.1",
     "esbuild": "^0.28.2",
-    "eslint": "^9.39.4",
+    "eslint": "^10.17.0",
     "eslint-config-prettier": "10.2.0",
     "firebase-tools": "^15.39.0",
     "jest": "^30.5.2",
