@@ -126,13 +126,13 @@ export class MatchService extends CoreService implements IMatchService {
       return createdDoc.data() as IMatchResult;
     } catch (error: any) {
       console.error(`Transaction failed for match creation [${matchRef.id}]: `, error);
-      throw new Error(`Failed to add match result: ${error.message || error}`);
+      throw new Error(`Failed to add match result: ${error.message || error}`, { cause: error });
     }
   }
 
   async deleteMatch(matchId: string): Promise<void> {
     const matchRef = this.db.collection(MATCHES_COLLECTION).doc(matchId);
-    let allPlayerIds: string[] = [];
+    let allPlayerIds: string[];
 
     try {
       const preliminaryMatchDoc = await matchRef.get();
@@ -272,7 +272,9 @@ export class MatchService extends CoreService implements IMatchService {
           throw new Error('Invalid date value');
         }
       } catch (e) {
-        throw new Error(`Invalid matchDate format or value: ${matchData.matchDate}. Please use ISO 8601 format.`);
+        throw new Error(`Invalid matchDate format or value: ${matchData.matchDate}. Please use ISO 8601 format.`, {
+          cause: e,
+        });
       }
     }
   }

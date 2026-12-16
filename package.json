@@ -6,7 +6,7 @@
   "private": true,
   "devDependencies": {
     "@eslint/eslintrc": "^3.3.0",
-    "@eslint/js": "^9.39.4",
+    "@eslint/js": "^10.0.1",
     "@nx/esbuild": "24.1.1",
     "@nx/eslint": "24.1.1",
     "@nx/eslint-plugin": "24.1.1",
@@ -24,7 +24,7 @@
     "@typescript-eslint/eslint-plugin": "^8.75.0",
     "@typescript-eslint/parser": "^8.59.1",
     "esbuild": "^0.28.2",
-    "eslint": "^9.39.4",
+    "eslint": "^10.17.0",
     "eslint-config-prettier": "10.2.0",
     "firebase-tools": "^15.39.0",
     "jest": "^30.5.2",
