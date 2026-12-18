@@ -225,7 +225,7 @@ async function getTimeBasedLeaderboard(periodType: PeriodType, periodId?: string
 // --- API Routes ---
 
 // Daily leaderboard endpoint: /leaderboards/day or /leaderboards/day/YYYY-MM-DD
-router.get('/day/:dayId?', async (req: Request, res: Response) => {
+router.get('/day{/:dayId}', async (req: Request<{ dayId?: string }>, res: Response) => {
   const dayId = req.params.dayId; // Optional: YYYY-MM-DD format
   // Basic validation for dayId format if provided
   if (dayId && !/^\d{4}-\d{2}-\d{2}$/.test(dayId)) {
@@ -243,7 +243,7 @@ router.get('/day/:dayId?', async (req: Request, res: Response) => {
 });
 
 // Weekly leaderboard endpoint: /leaderboards/week or /leaderboards/week/YYYY-WXX
-router.get('/week/:weekId?', async (req: Request, res: Response) => {
+router.get('/week{/:weekId}', async (req: Request<{ weekId?: string }>, res: Response) => {
   const weekId = req.params.weekId; // Optional: YYYY-WXX format
   // Basic validation for weekId format if provided
   if (weekId && !/^\d{4}-W\d{2}$/.test(weekId)) {

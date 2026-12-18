@@ -25,7 +25,7 @@ router.get('/', async (req: Request, res: Response) => {
 router.post('/', async (req: Request, res: Response) => {
   logger.debug('Post Match-Results', req.params);
   const matchService = new MatchService();
-  const requestData: any = req.body;
+  const requestData: any = req.body ?? {};
   const matchDataOpts: any = {};
 
   if (!requestData.homeTeamIds || !requestData.awayTeamIds) {
