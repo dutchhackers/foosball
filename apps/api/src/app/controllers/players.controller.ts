@@ -13,7 +13,7 @@ router.get('/', async (req: Request, res: Response) => {
   res.json(response);
 });
 
-router.get('/:id', async (req: Request, res: Response) => {
+router.get('/:id', async (req: Request<{ id: string }>, res: Response) => {
   logger.debug('Get Player', req.params);
 
   const playerService = new PlayerService();
@@ -27,7 +27,7 @@ router.post('/', async (req: Request, res: Response) => {
   res.json(response);
 });
 
-router.put('/:id', async (req: Request, res: Response) => {
+router.put('/:id', async (req: Request<{ id: string }>, res: Response) => {
   const playerService = new PlayerService();
   playerService.updatePlayer(req.params.id, req.body);
   res.json();
