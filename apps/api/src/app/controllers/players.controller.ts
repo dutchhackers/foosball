@@ -23,13 +23,13 @@ router.get('/:id', async (req: Request<{ id: string }>, res: Response) => {
 
 router.post('/', async (req: Request, res: Response) => {
   const playerService = new PlayerService();
-  const response = playerService.addPlayer(req.body);
+  const response = playerService.addPlayer(req.body ?? {});
   res.json(response);
 });
 
 router.put('/:id', async (req: Request<{ id: string }>, res: Response) => {
   const playerService = new PlayerService();
-  playerService.updatePlayer(req.params.id, req.body);
+  playerService.updatePlayer(req.params.id, req.body ?? {});
   res.json();
 });
 
