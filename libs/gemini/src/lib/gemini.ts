@@ -9,7 +9,6 @@ export class GeminiClient {
   #genAI: GoogleGenerativeAI = null;
 
   constructor(apiKey: string) {
-    console.log('initialize GeminiClient', apiKey);
     this.#genAI = new GoogleGenerativeAI(apiKey);
   }
 
