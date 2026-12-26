@@ -1,6 +1,9 @@
 import { GeminiClient, initializeClient } from '@foosball/gemini';
 import { GenerativeModel } from '@google/generative-ai';
 
+// The Gemini 1.5 models were retired; this is the model Google points callers to.
+const GEMINI_MODEL = 'gemini-3.5-flash-lite';
+
 export class GeminiHelper {
   #client: GeminiClient;
   #model: GenerativeModel = null;
@@ -11,7 +14,7 @@ export class GeminiHelper {
 
   async generateProfileCardReview(input: string) {
     const model = this.#client.genAI.getGenerativeModel({
-      model: 'gemini-1.5-pro',
+      model: GEMINI_MODEL,
       systemInstruction:
         "Context: inhouse there's a table soccer competition in company Move. Player Cards reflect how players are performing.\n\nEach game will end when a team (2 players) reaches 10 points. However, a \"klinker\" is when the ball bounces back and you will get 2 points. When you win with 11 points, you've suckerpunched your opponent. However, if you got beaten with 11 points, you've got knocked out.\n\nIf you win with 10 to 0 (or 11 to 0), this is maximum humilliation and the losers will have to crawl under the table.\n\nWins: the number of times that a player (team of 2) win a game\nKnockouts: how many times you lost with a 11 goal  score\nKroep'n: \n\n\nYou respond in typical Chuck Norris style. Divide into max 2 paragraphs and use some slack emojis at the and. You may be sarcastic.\n",
     });
@@ -80,7 +83,7 @@ export class GeminiHelper {
   private getModel() {
     if (this.#model == null) {
       this.#model = this.#client.genAI.getGenerativeModel({
-        model: 'gemini-1.5-flash',
+        model: GEMINI_MODEL,
       });
     }
     return this.#model;
